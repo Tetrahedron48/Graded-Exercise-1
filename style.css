@@ -1,0 +1,274 @@
+*{
+margin:0;
+ padding:0;
+  box-sizing:border-box
+;
+}
+
+body {
+ font-family:"Segoe UI",Arial,sans-serif;
+ line-height: 1.6;
+overflow-x:hidden;
+background:#fff;
+}
+
+
+.hero{
+background-image:url("assets/assets/bg-howl.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+min-height:100vh;
+width:100%;
+ position:relative;
+display:flex; align-items:center;justify-content:center;
+align-items:center;
+}
+
+.hero::before{
+content: "";
+position:absolute;
+top:0;left:0;
+height:100%;
+width:100%;
+background-color: rgba(0,0,0,0.28);
+z-index:1;
+}
+
+.hero-content{
+position:relative; z-index:2;
+text-align:center;
+color:white;
+width:100%;
+}
+
+.title-wrapper{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:1.5rem;
+margin-bottom:2rem;
+width:100%;
+}
+
+.title-wrapper h1{
+font-size:5rem; letter-spacing:2px;
+font-family: cursive;
+font-weight:700;
+}
+
+.ponyo-gif{width:100px;height:auto;}
+
+.hero-video{
+width:80%;
+max-width:900px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,.5)
+}
+
+.navbar{
+top:0;
+position: sticky;
+z-index:999;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:4rem;
+background-color:#2d3748;
+padding:1.2rem 0 1.2rem 0;
+margin-top:0;
+}
+
+.navbar a{
+color:#fff;
+font-size:1.2rem;
+font-weight:bold;
+text-decoration:none;
+text-transform:uppercase;
+transition: color .25s ease;
+letter-spacing:.5px;
+}
+.navbar a:hover{
+ color:#f6ad55;
+}
+
+.movies-section{
+padding:4rem 2rem;
+background-color:#f7fafc;
+padding-top:4rem;
+}
+
+.movies-section h2{
+text-align:center;
+font-family:cursive;
+font-size:3rem;
+color:#2d3748;
+margin-bottom:3rem
+}
+
+.movies-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:1.8rem;
+max-width:1400px;
+margin:0 auto;
+width:100%;
+}
+
+.movie-card{
+position:relative;
+width:260px;
+height:390px;
+overflow:hidden;
+border-radius:8px;
+cursor:pointer;
+box-shadow:0 4px 12px rgba(0,0,0,.15);
+transition:transform .25s ease;
+background:#ddd;
+}
+
+.movie-card:hover{transform:scale(1.03)}
+
+.movie-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.card-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:1.5rem;
+background-color:rgba(0,0,0,.75);
+color:white;
+opacity:0;
+visibility:hidden;
+transition:all .25s ease-in-out;
+overflow:auto;
+}
+.movie-card:hover .card-overlay{
+visibility:visible;
+opacity:1;
+}
+
+.card-overlay h3{
+font-size:1.4rem;
+font-family:cursive;
+margin-bottom:1rem;
+}
+
+.card-overlay p {font-size:.95rem;line-height:1.5;}
+.card-overlay p {max-width:95%;}
+
+.maestro-section{
+background-color:#edf2f7;
+padding:5rem 2rem;
+padding-bottom:5rem;
+}
+
+.maestro-section h2{
+text-align:center;
+font-size:3rem;
+font-family:cursive;
+color:#2d3748;
+margin-bottom:3rem;
+}
+
+.maestro-container{
+display:flex;
+gap:2.5rem;
+align-items:center;
+max-width:1200px;
+margin:0 auto;
+justify-content:center;
+}
+
+.maestro-img{
+width:35%;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.maestro-img img{
+display:block;
+width:100%;
+height:auto;
+object-fit:cover;
+}
+
+.quote-box{
+width:65%;
+padding:2.5rem;
+background-color:white;
+border-radius:12px;
+font-size:1.3rem;
+line-height:1.8;
+color:#2d3748;
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+transition:background-color .35s ease;
+border:1px solid rgba(0,0,0,0.02);
+}
+.quote-box:hover{background-color:#e6ccb2;}
+
+
+@media (max-width:768px){
+.navbar{
+  gap:2rem;
+padding-top:1rem;
+padding-bottom:1rem;
+}
+.navbar a{font-size:1rem;}
+.navbar a{letter-spacing:0;}
+
+.title-wrapper{
+flex-direction:column;
+ gap:1rem;
+}
+
+.title-wrapper h1{font-size:3rem;}
+.ponyo-gif{ width:80px; }
+.hero-video{
+ width:95%;
+}
+
+.movies-container{gap:1rem;}
+.movie-card{width:45%;height:auto;}
+.movie-card{min-height:320px;}
+.card-overlay h3{font-size:1.1rem;}
+.card-overlay p{font-size:.8rem;}
+
+.maestro-container{
+display:flex;
+flex-direction:column;
+gap:2rem;
+}
+.maestro-img{width:100%;}
+.quote-box{
+ width:100%;
+font-size:1.1rem;
+padding:1.5rem;
+line-height:1.6;
+}
+}
+
+@media (max-width:480px){
+  .movie-card{
+width:100%;
+max-width:300px;
+  }
+ .title-wrapper h1{
+font-size:2.5rem;
+}
+}
